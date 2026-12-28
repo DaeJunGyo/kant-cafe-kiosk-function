@@ -35,7 +35,11 @@ def add_to_cart(selected, count) :
     cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
-
+def calc_total() :
+    total = 0
+    for item in cart:
+        total += item["price"] * item["count"]
+    return total
 # TODO 5. print_receipt : 영수증을 출력한다
 
 
@@ -68,9 +72,7 @@ else:
         amount = item["price"] * item["count"]
         print(f"{item['name']} x {item['count']} = {amount}원")
 
-    total = 0
-    for item in cart:
-        total += item["price"] * item["count"]
+    total = calc_total()
 
     print(f"합계: {total}원")
     if total >= 10000:
